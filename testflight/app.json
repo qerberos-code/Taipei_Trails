@@ -35,7 +35,10 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Taipei Trails uses your location to find runs and hikes near you."
+          "locationWhenInUsePermission": "Taipei Trails uses your location to find runs and hikes near you.",
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false,
+          "motionUsagePermission": false
         }
       ]
     ],
