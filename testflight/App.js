@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  ActivityIndicator, FlatList, Linking, Modal, Pressable, ScrollView,
+  ActivityIndicator, FlatList, Linking, Modal, Platform, Pressable, ScrollView,
   StyleSheet, Text, TextInput, View, useColorScheme,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
@@ -79,7 +79,8 @@ function Main() {
     if (m) { set({ origin: { lat: +m[1], lng: +m[2] } }); setQuery(''); return; }
     setBusy('hotel');
     try {
-      await ensurePermission(); // Android needs it for geocoding; harmless on iOS
+      // Android needs location permission for geocoding; iOS does not, so don't prompt there.
+      if (Platform.OS === 'android') await ensurePermission();
       const hits = await Location.geocodeAsync(/taipei|台北|臺北|新北/i.test(q) ? q : `${q}, Taipei, Taiwan`);
       const h = hits.find((x) => x.latitude > 24.6 && x.latitude < 25.4 && x.longitude > 121.2 && x.longitude < 122.1);
       if (h) { set({ origin: { custom: q, lat: h.latitude, lng: h.longitude } }); setQuery(''); }
