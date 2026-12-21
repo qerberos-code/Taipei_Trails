@@ -18,6 +18,6 @@
     "@langfuse/otel": "^5.11.1",
     "@opentelemetry/sdk-node": "^0.222.0",
     "langchain": "^1.5.15",
-    "zod": "^4.6.5"
+    "zod": "^4.6.7"
   }
 }
