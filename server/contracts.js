@@ -20,3 +20,8 @@ export const chatRequestSchema = z.object({
     maxMinutes: z.number().positive().max(1440).nullable().default(null),
   }).prefault({}),
 });
+
+export const placeRequestSchema = z.object({
+  query: z.string().trim().min(1).max(200),
+  locale: z.enum(['en', 'zh-Hant']).default('en'),
+});

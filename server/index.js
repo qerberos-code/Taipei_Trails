@@ -2,7 +2,8 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { translate } from '../i18n.js';
-import { chatRequestSchema } from './contracts.js';
+import { chatRequestSchema, placeRequestSchema } from './contracts.js';
+import { findPlace } from './places.js';
 import { startTracing, requestCallbacks, stopTracing } from './tracing.js';
 
 const root = new URL('../', import.meta.url);
@@ -21,7 +22,8 @@ function json(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
-export function makeServer({ chat, hasApiKey = () => Boolean(process.env.OPENAI_API_KEY) } = {}) {
+export function makeServer({ chat, hasApiKey = () => Boolean(process.env.OPENAI_API_KEY),
+  place = findPlace, hasPlaceKey = () => Boolean(process.env.GOOGLE_MAPS_API_KEY) } = {}) {
   return createServer(async (req, res) => {
     let locale = /^en(?:[-,;]|$)/i.test(req.headers['accept-language'] ?? '') ? 'en' : 'zh-Hant';
     const fail = (status, code) => json(res, status, { error: translate(code, {}, locale), code });
@@ -64,6 +66,28 @@ export function makeServer({ chat, hasApiKey = () => Boolean(process.env.OPENAI_
             : status === 429 ? 'apiRate'
             : signal.aborted ? 'timeout' : 'chatUnavailable';
           return fail(502, code);
+        }
+      }
+      if (pathname === '/api/place') {
+        if (req.method !== 'POST') return json(res, 405, { code: 'method' });
+        // The iPhone app sends no Origin header; other websites may not spend this key.
+        if (req.headers.origin && ![`http://${req.headers.host}`, `https://${req.headers.host}`].includes(req.headers.origin)) return json(res, 403, { code: 'origin' });
+        if (!req.headers['content-type']?.startsWith('application/json')) return json(res, 415, { code: 'json' });
+        let body = '';
+        for await (const chunk of req) {
+          body += chunk.toString();
+          if (Buffer.byteLength(body) > 2000) return json(res, 413, { code: 'tooLong' });
+        }
+        let parsed;
+        try { parsed = placeRequestSchema.safeParse(JSON.parse(body)); } catch { return json(res, 400, { code: 'malformed' }); }
+        if (!parsed.success) return json(res, 400, { code: 'invalid' });
+        if (!hasPlaceKey()) return json(res, 503, { code: 'unconfigured' });
+        try {
+          return json(res, 200, { place: await place(parsed.data, { signal: AbortSignal.timeout(7000) }) });
+        } catch (error) {
+          // Do not log what the user searched for.
+          console.error('Place search failed:', error.name, error.status ?? 'unknown');
+          return json(res, 502, { code: 'placeUnavailable' });
         }
       }
       const asset = staticFiles.get(pathname);
