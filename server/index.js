@@ -10,6 +10,7 @@ const root = new URL('../', import.meta.url);
 const staticFiles = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/index.html', ['index.html', 'text/html; charset=utf-8']],
+  ['/terms.html', ['terms.html', 'text/html; charset=utf-8']],
   ['/trails.js', ['trails.js', 'text/javascript; charset=utf-8']],
   ['/chat-ui.js', ['chat-ui.js', 'text/javascript; charset=utf-8']],
   ['/profile-ui.js', ['profile-ui.js', 'text/javascript; charset=utf-8']],

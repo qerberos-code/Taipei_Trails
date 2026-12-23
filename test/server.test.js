@@ -89,3 +89,12 @@ test('personal settings are validated at the API boundary and preserved for chat
     ]) assert.equal((await post(url, { ...payload, context: invalid })).status, 400);
   });
 });
+
+test('terms page is served and linked from the home page', async () => {
+  await withServer({}, async url => {
+    const terms = await fetch(`${url}/terms.html`);
+    assert.equal(terms.status, 200);
+    assert.ok((await terms.text()).includes('Google Maps/Google Earth Additional Terms of Service'));
+    assert.ok((await (await fetch(url)).text()).includes('href="/terms.html"'));
+  });
+});
