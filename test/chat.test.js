@@ -73,7 +73,7 @@ test('sidebar profile reaches the agent and supplies group size to the preparati
     new AIMessage('三人請各自準備水與裝備。'),
   ]);
   const context = {
-    people: 3, age: 35, heightCm: 172.5, weightKg: 68.5,
+    people: 3, age: 35,
     experience: 'intermediate', intensity: 'low', personalNotes: '習慣背 20L 背包，帶 1.5L 水和登山杖。',
   };
   await chatWithTrails(chatRequestSchema.parse({ context, messages: [{ role: 'user', content: '要帶多少水？' }] }), { model });
@@ -106,7 +106,7 @@ test('older requests receive defaults and optional body details remain unknown',
   assert.equal(emptyContext.people, 1);
   assert.equal(partialContext.people, 1);
   assert.equal(partialContext.experience, 'expert');
-  for (const key of ['age', 'heightCm', 'weightKg']) assert.equal(emptyContext[key], null);
+  for (const key of ['age']) assert.equal(emptyContext[key], null);
   assert.equal(emptyContext.intensity, 'moderate');
   assert.equal(emptyContext.personalNotes, '');
 });

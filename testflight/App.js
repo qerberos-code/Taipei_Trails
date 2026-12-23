@@ -16,6 +16,8 @@ const DARK = { bg: '#101714', surface: '#17211d', ink: '#e4ece7', muted: '#97a8a
 
 const DEFAULTS = { lang: 'en', act: 'any', dist: '5', time: '60', travel: '30', pace: '6', hike: '1', origin: { st: 13, lat: 25.033, lng: 121.5637 } };
 const STORE_KEY = 'ttf-app-v1';
+const PRIVACY_URL = 'https://www.qerberos.com/privacy#taipei-trails';
+const TERMS_URL = 'https://trails.angus-chen.com/terms.html';
 
 export default function App() {
   return (
@@ -142,6 +144,7 @@ function Main() {
               {busy === 'hotel' ? <ActivityIndicator color={c.accentInk} /> : <Text style={st.btnTxt}>{l.set}</Text>}
             </Pressable>
           </View>
+          <Text style={st.hint}>{l.hotelNote}</Text>
           {!!msg && <Text style={st.msg}>{msg}</Text>}
 
           <Chips st={st} label={l.activity} value={s.act} onChange={(v) => set({ act: v })}
@@ -192,6 +195,10 @@ function Main() {
         })}
 
         <Text style={st.footer}>{l.footer}</Text>
+        <View style={st.links}>
+          <Pressable onPress={() => Linking.openURL(PRIVACY_URL)} accessibilityRole="link" hitSlop={8}><Text style={st.link}>{l.privacy}</Text></Pressable>
+          <Pressable onPress={() => Linking.openURL(TERMS_URL)} accessibilityRole="link" hitSlop={8}><Text style={st.link}>{l.terms}</Text></Pressable>
+        </View>
       </ScrollView>
 
       <Modal visible={pickerOpen} animationType="slide" transparent onRequestClose={() => setPickerOpen(false)}>
@@ -294,6 +301,9 @@ function makeStyles(c) {
     plan: { color: c.ink, fontSize: 14, lineHeight: 20 },
     note: { color: c.muted, fontSize: 14, lineHeight: 20 },
     footer: { color: c.muted, fontSize: 12, lineHeight: 17, marginTop: 6 },
+    hint: { color: c.muted, fontSize: 12 },
+    links: { flexDirection: 'row', gap: 20 },
+    link: { color: c.accent, fontSize: 14, fontWeight: '600', paddingVertical: 6 },
     modalBg: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.35)' },
     sheet: { maxHeight: '75%', backgroundColor: c.surface, borderTopLeftRadius: 18, borderTopRightRadius: 18, paddingTop: 16, paddingBottom: 32 },
     sheetHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 10 },

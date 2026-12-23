@@ -79,12 +79,12 @@ test('locale reaches chat, localized errors have stable codes, and only catalog 
 test('personal settings are validated at the API boundary and preserved for chat', async () => {
   let captured;
   await withServer({ hasApiKey: () => true, chat: async input => { captured = input; return { reply: '已帶入個人設定。' }; } }, async url => {
-    const context = { people: 4, age: 40, heightCm: 170.5, weightKg: 65, experience: 'expert', intensity: 'high', personalNotes: '25L 背包，帶雨衣' };
+    const context = { people: 4, age: 40, experience: 'expert', intensity: 'high', personalNotes: '25L 背包，帶雨衣' };
     assert.equal((await post(url, { ...payload, context })).status, 200);
     for (const [key, value] of Object.entries(context)) assert.equal(captured.context[key], value);
     for (const invalid of [
       { people: 0 }, { people: 21 }, { people: 1.5 }, { age: -1 }, { age: 25.5 },
-      { heightCm: 0 }, { weightKg: 301 }, { intensity: 'extreme' },
+      { age: 0 }, { intensity: 'extreme' },
       { experience: 'automatic' }, { personalNotes: 'x'.repeat(1501) },
     ]) assert.equal((await post(url, { ...payload, context: invalid })).status, 400);
   });
