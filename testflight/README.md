@@ -1,6 +1,6 @@
 # Taipei Trails (iOS, TestFlight)
 
-Native iPhone app that recommends runs and hikes in Taipei that fit your distance, time on trail, and travel limit from wherever you are staying. Uses GPS ("Use my location"), Apple Maps hotel lookup, an MRT station picker, and an English / 繁體中文 toggle.
+Native iPhone app that recommends runs and hikes in Taipei that fit your distance, time on trail, and travel limit from wherever you are staying. Uses GPS ("Use my location"), Google Maps hotel search (through `POST /api/place` on trails.angus-chen.com, with Apple's address lookup as a fallback), an MRT station picker, and an English / 繁體中文 toggle.
 
 Bundle ID: `com.qerberos.taipeitrails`
 
@@ -31,6 +31,7 @@ Scan the QR code with the iPhone camera to open it in Expo Go.
 
 - `App.js`: screen and UI
 - `src/data.js`: trails, MRT stations, EN / zh-Hant strings
+- `src/places.js`: hotel and address search
 - `src/logic.js`: time estimates and ranking
 - `app.json`: app name, bundle ID, location permission text
 - `eas.json`: build and submit profiles

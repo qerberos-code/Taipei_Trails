@@ -9,6 +9,7 @@ import * as Location from 'expo-location';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { I18N, STATIONS } from './src/data';
 import { fmt, recommend } from './src/logic';
+import { findPlace, fromStored, toStored } from './src/places';
 
 const LIGHT = { bg: '#eef2ee', surface: '#ffffff', ink: '#18241f', muted: '#5b6b64', line: '#d3ddd7', accent: '#1f6b4e', accentInk: '#ffffff', accentSoft: '#dcebe3', travel: '#c25a12', travelSoft: '#fbe9dc', warn: '#9a6b00' };
 const DARK = { bg: '#101714', surface: '#17211d', ink: '#e4ece7', muted: '#97a8a0', line: '#2a3832', accent: '#5cc49a', accentInk: '#0c1612', accentSoft: '#1d3a2e', travel: '#f29a5c', travelSoft: '#3a2516', warn: '#e2b54a' };
@@ -39,11 +40,11 @@ function Main() {
 
   useEffect(() => {
     AsyncStorage.getItem(STORE_KEY)
-      .then((v) => { if (v) setS({ ...DEFAULTS, ...JSON.parse(v) }); })
+      .then((v) => { if (v) setS(fromStored(JSON.parse(v), DEFAULTS)); })
       .catch(() => {})
       .finally(() => setLoaded(true));
   }, []);
-  useEffect(() => { if (loaded) AsyncStorage.setItem(STORE_KEY, JSON.stringify(s)).catch(() => {}); }, [s, loaded]);
+  useEffect(() => { if (loaded) AsyncStorage.setItem(STORE_KEY, JSON.stringify(toStored(s))).catch(() => {}); }, [s, loaded]);
 
   const set = (patch) => setS((prev) => ({ ...prev, ...patch }));
   const results = useMemo(() => recommend(s), [s]);
@@ -52,7 +53,7 @@ function Main() {
     const o = s.origin;
     if (o.st != null && STATIONS[o.st]) return STATIONS[o.st][zh ? 1 : 0] + l.mrtSuffix;
     if (o.gps) return l.myLoc;
-    if (o.custom) return o.custom + l.approx;
+    if (o.custom) return o.google ? (o.label || o.custom) : o.custom + l.approx;
     return l.pinned;
   };
 
@@ -81,9 +82,8 @@ function Main() {
     try {
       // Android needs location permission for geocoding; iOS does not, so don't prompt there.
       if (Platform.OS === 'android') await ensurePermission();
-      const hits = await Location.geocodeAsync(/taipei|台北|臺北|新北/i.test(q) ? q : `${q}, Taipei, Taiwan`);
-      const h = hits.find((x) => x.latitude > 24.6 && x.latitude < 25.4 && x.longitude > 121.2 && x.longitude < 122.1);
-      if (h) { set({ origin: { custom: q, lat: h.latitude, lng: h.longitude } }); setQuery(''); }
+      const origin = await findPlace(q, { locale: zh ? 'zh-Hant' : 'en', geocode: Location.geocodeAsync });
+      if (origin) { set({ origin }); setQuery(''); }
       else setMsg(l.notFound);
     } catch { setMsg(l.fail); }
     finally { setBusy(null); }
@@ -123,6 +123,7 @@ function Main() {
           <View style={st.here}>
             <View style={st.dot} />
             <Text style={st.hereTxt} numberOfLines={2}>{l.from}<Text style={{ fontWeight: '700' }}>{originName()}</Text></Text>
+            {s.origin.google && <Text style={st.credit}>Google Maps</Text>}
           </View>
           <View style={st.row}>
             <Pressable style={[st.btn, { flex: 1 }]} onPress={useGps} disabled={!!busy}>
@@ -261,6 +262,7 @@ function makeStyles(c) {
     here: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, borderRadius: 10, backgroundColor: c.travelSoft },
     dot: { width: 9, height: 9, borderRadius: 5, backgroundColor: c.travel },
     hereTxt: { flex: 1, color: c.ink, fontSize: 14 },
+    credit: { color: c.muted, fontSize: 12 },
     row: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
     input: { flex: 1, minWidth: 0, fontSize: 15, paddingVertical: 10, paddingHorizontal: 12, borderWidth: 1, borderColor: c.line, borderRadius: 10, backgroundColor: c.bg, color: c.ink },
     btn: { backgroundColor: c.accent, borderWidth: 1, borderColor: c.accent, borderRadius: 10, paddingVertical: 10, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center' },
