@@ -2,8 +2,6 @@
  * @typedef {Object} HikingProfile
  * @property {number} people
  * @property {number|null} age
- * @property {number|null} heightCm
- * @property {number|null} weightKg
  * @property {'beginner'|'intermediate'|'expert'} experience
  * @property {'low'|'moderate'|'high'} intensity
  * @property {string} personalNotes
@@ -14,13 +12,11 @@ export function initProfile(openProfile) {
   const fields = {
     people: document.getElementById('profilePeople'),
     age: document.getElementById('profileAge'),
-    heightCm: document.getElementById('profileHeight'),
-    weightKg: document.getElementById('profileWeight'),
     experience: document.getElementById('profileExperience'),
     intensity: document.getElementById('profileIntensity'),
     personalNotes: document.getElementById('profileNotes'),
   };
-  const defaults = { people: 1, age: null, heightCm: null, weightKg: null, experience: 'beginner', intensity: 'moderate', personalNotes: '' };
+  const defaults = { people: 1, age: null, experience: 'beginner', intensity: 'moderate', personalNotes: '' };
   try {
     const saved = JSON.parse(localStorage.getItem('ttf-profile') || '{}');
     for (const [key, field] of Object.entries(fields)) {
@@ -32,6 +28,8 @@ export function initProfile(openProfile) {
         field.value = defaults[key] ?? '';
       }
     }
+    // Earlier versions also saved height and weight; drop them.
+    if ('heightCm' in saved || 'weightKg' in saved) localStorage.setItem('ttf-profile', JSON.stringify(readProfile()));
   } catch { /* Keep the HTML defaults if storage is unavailable or malformed. */ }
 
   /** @returns {HikingProfile} */

@@ -59,5 +59,5 @@ export const STATIONS=[
  ["Tamsui","淡水",25.1678,121.4455],["Banqiao","板橋",25.0141,121.4630]
 ];
 
-Object.assign(I18N.en,{gps:"Use my location",locating:"Locating…",gpsDenied:"Location permission was denied. Pick a station or type your hotel.",gpsFail:"Couldn't get your location. Pick a station or type your hotel.",myLoc:"My current location",hotelPh2:"Hotel name or address",pickStation:"Pick MRT station",close:"Close",estTitle:"How estimates work"});
-Object.assign(I18N.zh,{gps:"使用目前位置",locating:"定位中…",gpsDenied:"未取得定位權限，請選擇捷運站或輸入飯店名稱。",gpsFail:"無法取得目前位置，請選擇捷運站或輸入飯店名稱。",myLoc:"目前位置",hotelPh2:"飯店名稱或地址",pickStation:"選擇捷運站",close:"關閉",estTitle:"估算方式"});
+Object.assign(I18N.en,{gps:"Use my location",locating:"Locating…",gpsDenied:"Location permission was denied. Pick a station or type your hotel.",gpsFail:"Couldn't get your location. Pick a station or type your hotel.",myLoc:"My current location",hotelPh2:"Hotel name or address",pickStation:"Pick MRT station",close:"Close",estTitle:"How estimates work",hotelNote:"Hotel search uses Google Maps.",privacy:"Privacy Policy",terms:"Terms of Use"});
+Object.assign(I18N.zh,{gps:"使用目前位置",locating:"定位中…",gpsDenied:"未取得定位權限，請選擇捷運站或輸入飯店名稱。",gpsFail:"無法取得目前位置，請選擇捷運站或輸入飯店名稱。",myLoc:"目前位置",hotelPh2:"飯店名稱或地址",pickStation:"選擇捷運站",close:"關閉",estTitle:"估算方式",hotelNote:"飯店搜尋使用 Google 地圖。",privacy:"隱私權政策",terms:"使用條款"});

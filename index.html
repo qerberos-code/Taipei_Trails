@@ -1,8 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>台北任你/妳跑</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
 /* Layout: one mobile column. Controls panel on top, ranked route cards below. Basin-and-ridge palette: mist ground, ridge green accent, MRT-orange for travel. */
 :root{
@@ -161,11 +159,7 @@ footer{font-size:12px;color:var(--muted)}
         <label for="profileAge" data-i18n="profileAge">年齡（歲，選填）</label>
         <input id="profileAge" type="number" min="1" max="120" step="1" placeholder="未填寫" data-i18n-placeholder="profileOptional">
       </div>
-      <div class="profile-grid">
-        <div class="profile-field"><label for="profileHeight" data-i18n="profileHeight">身高（cm，選填）</label><input id="profileHeight" type="number" min="50" max="250" step="0.1" placeholder="未填寫" data-i18n-placeholder="profileOptional"></div>
-        <div class="profile-field"><label for="profileWeight" data-i18n="profileWeight">體重（kg，選填）</label><input id="profileWeight" type="number" min="5" max="300" step="0.1" placeholder="未填寫" data-i18n-placeholder="profileOptional"></div>
-      </div>
-      <p class="hint" data-i18n="profilePersonal">年齡、身高與體重填自己的資料即可。</p>
+      <p class="hint" data-i18n="profilePersonal">年齡填自己的資料即可，請勿輸入健康資訊。</p>
       <div class="profile-field">
         <label for="profileExperience" data-i18n="experience">登山經驗</label>
         <select id="profileExperience"><option value="beginner" data-i18n="beginner">新手</option><option value="intermediate" data-i18n="intermediate">老手</option><option value="expert" data-i18n="expert">專家</option></select>
@@ -263,7 +257,7 @@ footer{font-size:12px;color:var(--muted)}
   </section>
 
   <footer data-i18n="footer">估算方式：跑步依所選配速，加上每爬升 100 公尺約 6 分鐘；健行以每公里 15 分鐘，加上每爬升 100 公尺約 10 分鐘（Naismith 法則），再依健行步調調整。交通時間依直線距離粗估捷運或計程車車程，請按「導航」確認實際大眾運輸時間。距離與爬升皆為約略值。出發前請確認步道狀況、高溫，以及颱風或豪雨封閉資訊。</footer>
-  <p style="font-size:12px;margin:0"><a href="/terms.html" style="color:var(--muted)">使用條款 Terms of Use</a></p>
+  <p style="font-size:12px;margin:0"><a href="/terms.html" style="color:var(--muted)">使用條款 Terms of Use</a> · <a href="https://www.qerberos.com/privacy#taipei-trails" style="color:var(--muted)">隱私權政策 Privacy Policy</a></p>
 </main>
 <div class="sidebar-slot chat-slot">
 <button class="sidebar-rail" id="chatExpand" type="button" aria-controls="chatSidebar" aria-expanded="false" aria-label="展開聊天" data-i18n-aria-label="chatExpand" hidden><span class="rail-arrow" aria-hidden="true">‹</span><span class="rail-label" data-i18n="chatTitle">登山助手</span></button>
